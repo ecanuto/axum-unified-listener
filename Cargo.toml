@@ -4,7 +4,6 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
 authors = ["Everaldo Canuto <everaldo.canuto@gmail.com>"]
-publish = false
 description = "A unified TCP and Unix domain socket listener for axum"
 repository = "https://github.com/ecanuto/axum-unified-listener"
 documentation = "https://docs.rs/axum-unified-listener"
