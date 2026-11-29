@@ -87,6 +87,37 @@ impl<T: AsyncRead + AsyncWrite + Unpin + Send> AsyncConnection for T {}
 /// A boxed connection from either listener.
 pub type Connection = Box<dyn AsyncConnection>;
 
+/// Converts a value into a listener address.
+pub trait ToAddress {
+    /// Converts this value into an address, or reports a parse error.
+    fn to_address(&self) -> io::Result<Address>;
+}
+
+impl ToAddress for Address {
+    fn to_address(&self) -> io::Result<Address> {
+        return Ok(self.clone());
+    }
+}
+
+impl ToAddress for str {
+    fn to_address(&self) -> io::Result<Address> {
+        return Address::from_str(self)
+            .map_err(|err| io::Error::new(io::ErrorKind::InvalidInput, err));
+    }
+}
+
+impl ToAddress for String {
+    fn to_address(&self) -> io::Result<Address> {
+        return self.as_str().to_address();
+    }
+}
+
+impl<T: ToAddress + ?Sized> ToAddress for &T {
+    fn to_address(&self) -> io::Result<Address> {
+        return (*self).to_address();
+    }
+}
+
 /// A bound TCP or Unix-socket listener.
 pub enum Listener {
     /// A TCP listener.
@@ -97,7 +128,9 @@ pub enum Listener {
 
 impl Listener {
     /// Binds to the address; an existing Unix socket is an error.
-    pub async fn bind(address: Address) -> io::Result<Listener> {
+    pub async fn bind<A: ToAddress>(address: A) -> io::Result<Listener> {
+        let address = address.to_address()?;
+
         match address {
             Address::Tcp(addr) => {
                 let listener = TcpListener::bind(addr).await?;

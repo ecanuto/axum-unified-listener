@@ -15,7 +15,7 @@ to `axum::serve`.
 ```toml
 [dependencies]
 axum = "0.8"
-axum-unified-listener = "0.1"
+axum-unified-listener = "0.2"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
@@ -23,12 +23,11 @@ tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 
 ```rust
 use axum::{Router, routing::get};
-use axum_unified_listener::{Address, Listener};
+use axum_unified_listener::Listener;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let address: Address = "0.0.0.0:9000".parse().unwrap();
-    let listener = Listener::bind(address).await?;
+    let listener = Listener::bind("0.0.0.0:9000").await?;
 
     let app = Router::new().route("/", get(|| async { "ok" }));
     axum::serve(listener, app).await?;
@@ -40,8 +39,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 For a Unix socket:
 
 ```rust
-let address: Address = "unix:/tmp/axum.sock".parse().unwrap();
-let listener = Listener::bind(address).await?;
+let listener = Listener::bind("unix:/tmp/axum.sock").await?;
 ```
 
 ## Address formats

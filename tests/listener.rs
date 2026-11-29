@@ -15,9 +15,7 @@ fn parses_tcp_and_unix_addresses() {
 
 #[tokio::test]
 async fn binds_tcp_and_reports_the_address() {
-    let listener = Listener::bind(Address::Tcp(SocketAddr::from(([127, 0, 0, 1], 0))))
-        .await
-        .unwrap();
+    let listener = Listener::bind("127.0.0.1:0").await.unwrap();
 
     match listener.address().unwrap() {
         Address::Tcp(addr) => assert_ne!(addr.port(), 0),
@@ -36,4 +34,9 @@ async fn binds_uds_and_removes_it_on_drop() {
 
     drop(listener);
     assert!(!path.exists());
+}
+
+#[tokio::test]
+async fn rejects_an_invalid_address() {
+    assert!(Listener::bind("not-an-address").await.is_err());
 }
