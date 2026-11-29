@@ -5,16 +5,16 @@ A unified TCP and Unix domain socket listener for [axum](https://github.com/toki
 `Listener` implements [`axum::serve::Listener`], so an application can choose
 TCP or a Unix socket at runtime and pass one type to `axum::serve`.
 
-> Status: Unix-only and not published yet. The listener uses `Addr = ()`, so
-> axum's connect info is not exposed at the moment.
+> Status: Unix-only, MSRV 1.88. The listener uses `Addr = ()`, so axum's
+> connect info is not exposed yet.
 
 ## Installation
 
-The crate is not on crates.io yet. Use the repository as a git dependency:
-
 ```toml
 [dependencies]
-axum-unified-listener = { git = "https://github.com/ecanuto/axum-unified-listener" }
+axum = "0.8"
+axum-unified-listener = "0.1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
 ## Usage
