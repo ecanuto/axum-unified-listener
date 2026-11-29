@@ -6,6 +6,9 @@
 //!
 //! This is a Unix-only crate for now.
 
+#[cfg(not(unix))]
+compile_error!("this crate requires a Unix-like operating system");
+
 use std::fmt;
 use std::io;
 use std::net::{IpAddr, Ipv4Addr, SocketAddr, ToSocketAddrs};
