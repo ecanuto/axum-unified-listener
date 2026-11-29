@@ -2,8 +2,10 @@
 
 A unified TCP and Unix domain socket listener for [axum](https://github.com/tokio-rs/axum).
 
-`Listener` implements [`axum::serve::Listener`], so an application can choose
-TCP or a Unix socket at runtime and pass one type to `axum::serve`.
+`Listener` implements
+[`axum::serve::Listener`](https://docs.rs/axum/latest/axum/serve/trait.Listener.html),
+so an application can choose TCP or a Unix socket at runtime and pass one type
+to `axum::serve`.
 
 > Status: Unix-only, MSRV 1.88. The listener uses `Addr = ()`, so axum's
 > connect info is not exposed yet.
